@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Repository hygiene
+        run: ./tools/ci-local.sh repo
+
+      - name: Markdown
+        run: ./tools/ci-local.sh docs
+
+      - name: Python syntax
+        run: ./tools/ci-local.sh python
